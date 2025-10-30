@@ -1,0 +1,498 @@
+<!--
+====================================================
+EL ECLIPSE - ONE PAGE WEBSITE
+Autor: ChatGPT (GPT-5)
+Fecha: 2025
+====================================================
+Archivos: Solo este HTML (CSS y JS integrados).
+Para exportar, simplemente guarda como "index.html" y abre localmente.
+====================================================
+Imágenes: Reemplazar los src="placeholder.jpg" con tus imágenes reales.
+Mapa: Sustituir el iframe comentado en la sección #contacto por tu embed de Google Maps.
+====================================================
+Personalización:
+- Paleta y tipografías en :root (variables CSS).
+- Ajustar tipografías importadas de Google Fonts.
+====================================================
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="El Eclipse: Coctelería de autor y lujo nocturno en una atmósfera cósmica e íntima." />
+  <title>El Eclipse | Coctelería de Autor</title>
+
+  <!-- Tipografías -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====================================================
+       VARIABLES GLOBALES Y CONFIGURACIÓN BASE
+       ==================================================== */
+    :root {
+      --color-bg: #0a0a0f;
+      --color-midnight: #0e1a2b;
+      --color-accent: #b88a44;
+      --color-text: #f1f1f1;
+      --color-muted: #cccccc;
+
+      --font-title: 'Playfair Display', serif;
+      --font-body: 'Montserrat', sans-serif;
+
+      --max-width: 1200px;
+      --transition-fast: 0.3s ease;
+
+      --shadow-soft: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    /* Soporte prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* ====================================================
+       RESET & BASE STYLES
+       ==================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    a:hover, a:focus {
+      color: #d6af66;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-title);
+      margin-top: 0;
+    }
+
+    /* ====================================================
+       HEADER / NAV
+       ==================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(10,10,15,0.95);
+      z-index: 999;
+      box-shadow: var(--shadow-soft);
+    }
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+    }
+    .logo {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      color: var(--color-accent);
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+    nav a {
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    nav a.active {
+      border-bottom: 2px solid var(--color-accent);
+    }
+
+    /* Hamburger menu (mobile) */
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--color-text);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+    }
+    .menu-toggle[aria-expanded="true"] {
+      color: var(--color-accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: var(--color-midnight);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+    }
+
+    /* ====================================================
+       HERO / INICIO
+       ==================================================== */
+    #inicio {
+      position: relative;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('placeholder.jpg') center/cover no-repeat;
+      color: var(--color-text);
+      padding: 8rem 1rem;
+    }
+    #inicio h1 {
+      font-size: 2rem;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+    }
+    #inicio .cta {
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast);
+    }
+    #inicio .cta:hover {
+      background-color: #d6af66;
+    }
+
+    /* ====================================================
+       SECCIONES GENERALES
+       ==================================================== */
+    section {
+      padding: 4rem 1rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--color-accent);
+    }
+
+    /* ====================================================
+       HISTORIA
+       ==================================================== */
+    #historia {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      #historia {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ====================================================
+       CARTA
+       ==================================================== */
+    .menu-columns {
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .menu-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .menu-group h3 {
+      color: var(--color-accent);
+    }
+    .menu-item {
+      margin-bottom: 1rem;
+    }
+
+    /* ====================================================
+       GALERÍA
+       ==================================================== */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .galeria-grid img {
+      border-radius: 0.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ====================================================
+       EVENTOS
+       ==================================================== */
+    .event-list {
+      display: grid;
+      gap: 1rem;
+      text-align: center;
+    }
+    .event {
+      background-color: var(--color-midnight);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-fast);
+    }
+    .event:hover {
+      transform: translateY(-5px);
+    }
+    .event h3 {
+      margin: 0.5rem 0;
+      color: var(--color-accent);
+    }
+    .btn-secondary {
+      display: inline-block;
+      margin-top: 1rem;
+      background: none;
+      border: 1px solid var(--color-accent);
+      color: var(--color-accent);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      transition: background-color var(--transition-fast);
+    }
+    .btn-secondary:hover {
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+    }
+
+    /* ====================================================
+       CONTACTO
+       ==================================================== */
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.25rem;
+      background-color: #1a1a2b;
+      color: var(--color-text);
+    }
+    input:focus {
+      outline: 2px solid var(--color-accent);
+    }
+    .form-feedback {
+      text-align: center;
+      margin-top: 1rem;
+      color: var(--color-accent);
+    }
+
+    /* ====================================================
+       FOOTER
+       ==================================================== */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: var(--color-midnight);
+      color: var(--color-muted);
+      font-size: 0.9rem;
+    }
+    .social-links {
+      margin-bottom: 1rem;
+    }
+    .social-links a {
+      margin: 0 0.5rem;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">El Eclipse</div>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav-links" role="navigation">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#historia">Historia</a>
+        <a href="#carta">Carta</a>
+        <a href="#galeria">Galería</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio">
+      <h1>El Eclipse: Donde la Noche y la Magia Se Encuentran.</h1>
+      <button class="cta" onclick="document.querySelector('#contacto').scrollIntoView({behavior:'smooth'})">Reservar Mesa</button>
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="historia">
+      <div>
+        <h2>Nuestra Filosofía</h2>
+        <p>Inspirados en la belleza del cosmos, en <strong>El Eclipse</strong> combinamos arte, alquimia y emoción en cada copa. Cada cóctel es un viaje sensorial diseñado para conectar el lujo terrestre con la magia estelar.</p>
+      </div>
+      <img src="placeholder.jpg" alt="Interior elegante del bar El Eclipse" loading="lazy">
+    </section>
+
+    <!-- CARTA -->
+    <section id="carta">
+      <h2>Coctelería de Autor</h2>
+      <div class="menu-columns">
+        <article class="menu-group">
+          <h3>Los Clásicos Revisitados</h3>
+          <div class="menu-item"><strong>Nebulosa Azul</strong>: Gin, licor de violeta y un toque de misterio.</div>
+          <div class="menu-item"><strong>Solar Old Fashioned</strong>: Bourbon, miel especiada y destellos cítricos.</div>
+          <div class="menu-item"><strong>Constelación Spritz</strong>: Aperol, champán y polvo de estrellas (comestible).</div>
+          <img src="placeholder.jpg" alt="Cóctel clásico revisitado" loading="lazy">
+        </article>
+        <article class="menu-group">
+          <h3>Creaciones de El Eclipse</h3>
+          <div class="menu-item"><strong>Cometa Dorado</strong>: Tequila, piña ahumada y esencia de cacao.</div>
+          <div class="menu-item"><strong>Luna Nueva</strong>: Vodka, carbón activado y vainilla negra.</div>
+          <div class="menu-item"><strong>Órbita Carmesí</strong>: Ron oscuro, frambuesa y perfume de rosas.</div>
+          <img src="placeholder.jpg" alt="Cóctel de autor de la casa" loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria">
+      <h2>La Experiencia Eclipse</h2>
+      <div class="galeria-grid">
+        <img src="placeholder.jpg" alt="Ambiente del bar El Eclipse" loading="lazy">
+        <img src="placeholder.jpg" alt="Detalle de una copa en El Eclipse" loading="lazy">
+        <img src="placeholder.jpg" alt="Zona lounge del bar" loading="lazy">
+        <img src="placeholder.jpg" alt="Mixólogo preparando un cóctel" loading="lazy">
+        <img src="placeholder.jpg" alt="Decoración cósmica del bar" loading="lazy">
+        <img src="placeholder.jpg" alt="Clientes disfrutando de la noche" loading="lazy">
+      </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section id="eventos">
+      <h2>Próximas Noches</h2>
+      <div class="event-list">
+        <div class="event">
+          <h3>Jueves de Jazz Estelar</h3>
+          <p>Una noche de improvisación cósmica con nuestro trío residente.</p>
+          <small>5 Diciembre 2025</small>
+        </div>
+        <div class="event">
+          <h3>Cata de Ginebras Premium</h3>
+          <p>Descubre las notas más sofisticadas de la destilación artesanal.</p>
+          <small>12 Diciembre 2025</small>
+        </div>
+        <div class="event">
+          <h3>Noche de DJ Cósmico</h3>
+          <p>Beats galácticos para bailar hasta el amanecer.</p>
+          <small>19 Diciembre 2025</small>
+        </div>
+      </div>
+      <a href="#eventos" class="btn-secondary">Ver Calendario Completo</a>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2>Visítanos</h2>
+      <p style="text-align:center;">C/ Vía Láctea, 42 · Tel: 999 888 777 · contacto@eleclipsebar.com</p>
+      <p style="text-align:center;">Horarios: Mar–Sáb 19:00 – 02:00</p>
+
+      <form id="reservaForm" aria-label="Formulario de reserva">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="tel" name="telefono" placeholder="Teléfono" required>
+        <input type="date" name="fecha" required>
+        <input type="time" name="hora" required>
+        <input type="number" name="personas" placeholder="Personas" min="1" required>
+        <button type="submit" class="cta">Enviar Reserva</button>
+        <div class="form-feedback" id="formFeedback"></div>
+      </form>
+
+      <!-- Reemplazar el siguiente comentario con el iframe de Google Maps -->
+      <!-- <iframe src="https://www.google.com/maps/embed?pb=..." allowfullscreen loading="lazy"></iframe> -->
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social-links">
+      <a href="#" aria-label="Instagram">IG</a> |
+      <a href="#" aria-label="Facebook">FB</a> |
+      <a href="#" aria-label="TikTok">TT</a>
+    </div>
+    <p>&copy; 2025 El Eclipse · Todos los derechos reservados · <a href="#">Política de Privacidad</a></p>
+  </footer>
+
+  <!-- ====================================================
+       JAVASCRIPT: MENÚ, SCROLL-SPY, VALIDACIÓN FORM
+       ==================================================== -->
+  <script>
+    // Menú hamburguesa
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true' || false;
+      toggleBtn.setAttribute('aria-expanded', !expanded);
+      navLinks.classList.toggle('show');
+    });
+
+    // Scroll Spy
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 60;
+        if (pageYOffset >= sectionTop) current = section.getAttribute('id');
+      });
+      navItems.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        }
+      });
+    });
+
+    // Validación básica del formulario
+    const form = document.getElementById('reservaForm');
+    const feedback = document.getElementById('formFeedback');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        feedback.textContent = 'Por favor, completa todos los campos correctamente.';
+      } else {
+        feedback.textContent = 'Reserva enviada (simulado). ¡Gracias por elegir El Eclipse!';
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
